@@ -8,8 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#10233a;--mute:#53647a;--bg:#f4f7fa;--card:#fff;--line:#d9e2ea;--blue:#1f6fb5;--green:#4f9a3a;--orange:#d9692a;--grey:#8d9aa7;--shadow:0 1px 2px rgba(16,35,58,.08)}
-@media(prefers-color-scheme:dark){:root{--ink:#e8eef5;--mute:#9db0c4;--bg:#0c1724;--card:#13233a;--line:#243a56;--shadow:none}}
+:root{--ink:#10233a;--mute:#53647a;--bg:#ffffff;--tint:#f3f8fd;--card:#fff;--line:#d9e2ea;--blue:#1f6fb5;--green:#4f9a3a;--orange:#d9692a;--red:#d32f2f;--grey:#8d9aa7;--shadow:0 1px 2px rgba(16,35,58,.08)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif}
 h1,h2,h3{font-family:"Barlow Condensed",sans-serif;line-height:1.05;margin:0}
@@ -45,12 +44,19 @@ section h2{font-size:clamp(32px,5vw,46px);margin-bottom:6px}
 .card p{margin:0;color:var(--mute);font-size:15px}
 .card .n{margin-top:auto;font-size:14px;color:var(--mute)}
 .empty{padding:30px;color:var(--mute)}
-dialog{border:0;border-radius:12px;padding:0;max-width:760px;width:calc(100% - 24px);background:var(--card);color:var(--ink);max-height:88vh}
+dialog{border:0;border-radius:12px;padding:0;max-width:920px;width:calc(100% - 24px);background:var(--card);color:var(--ink);max-height:88vh}
 dialog::backdrop{background:rgba(8,18,30,.6)}
 .dh{display:flex;justify-content:space-between;gap:12px;padding:20px 22px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card)}
 .dh h2{font-size:34px}.dh button{border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer;font:inherit;height:fit-content}
 .db{padding:16px 22px 24px}
-.db img{width:100%;max-height:260px;object-fit:contain;background:#fff;border-radius:8px;margin-bottom:14px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:14px}
+.gal img,.ig img{width:100%;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;cursor:zoom-in}
+.gal img{height:190px}
+.ig{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.ig figure{margin:0;font-size:14px;line-height:1.3}.ig img{height:120px;margin-bottom:6px;transition:transform .25s}.ig img:hover{transform:scale(1.05)}
+.ig b{display:block;color:var(--blue);font-weight:600}
+#lb{background:transparent;border:0;max-width:94vw;box-shadow:none}#lb img{max-width:92vw;max-height:86vh;border-radius:10px;background:#fff;display:block}#lb::backdrop{background:rgba(0,0,0,.75)}
+.appimgs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}.appimgs img{width:100%;height:240px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
 table{width:100%;border-collapse:collapse;margin:10px 0 4px}
 td{padding:9px 6px;border-top:1px solid var(--line);vertical-align:top}td:last-child{text-align:right;white-space:nowrap;font-weight:600;color:var(--blue)}
 ul.u{padding-left:20px;margin:6px 0}
@@ -70,7 +76,7 @@ footer{padding:26px 0;border-top:1px solid var(--line);color:var(--mute);font-si
 .pipe:nth-child(2)::after{animation-delay:.5s}.pipe:nth-child(3)::after{animation-delay:1s}.pipe:nth-child(4)::after{animation-delay:1.5s}.pipe:nth-child(5)::after{animation-delay:2s}
 .pipe:hover{transform:translateX(8px)}
 .hero h1,.hero p{animation:up .8s both}.hero p{animation-delay:.15s}
-.card{animation:up .5s both;animation-delay:calc(min(var(--i,0),12)*45ms);transition:transform .2s,box-shadow .2s,border-color .2s}
+.card{animation:up .5s backwards;animation-delay:calc(min(var(--i,0),12)*45ms);transition:transform .2s,box-shadow .2s,border-color .2s}
 .card:hover{transform:translateY(-5px);box-shadow:0 10px 24px rgba(16,35,58,.18);border-color:var(--blue)}
 .card img{transition:transform .35s}.card:hover img{transform:scale(1.06)}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
@@ -86,28 +92,103 @@ dialog[open]{animation:pop .25s ease-out}dialog[open]::backdrop{animation:fade .
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(30,142,78,.6)}70%,100%{box-shadow:0 0 0 14px rgba(30,142,78,0)}}
 }
-.float{position:fixed;right:16px;bottom:16px;z-index:9;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
-.float a{padding:12px 18px;border-radius:30px;color:#fff;text-decoration:none;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.3)}
-.float .wa{background:#1e8e4e}.float .call{background:var(--blue)}
+.prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--green),var(--red));z-index:50}
+.flowbg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.flowbg path{fill:none;stroke-width:7;stroke-linecap:round;stroke-dasharray:16 26;opacity:.4}
+.flowbg .a{stroke:var(--blue)}.flowbg .b{stroke:var(--green)}.flowbg .c{stroke:var(--orange)}
+.bub{position:absolute;bottom:-30px;border-radius:50%;border:2px solid rgba(31,111,181,.35);background:rgba(31,111,181,.08);pointer-events:none}
+.gt{background:linear-gradient(90deg,var(--blue),var(--green),var(--red),var(--blue));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.marq{overflow:hidden;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--tint);margin:26px 0 0}
+.marq .track{display:flex;gap:16px;width:max-content}
+.marq img{height:120px;width:170px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px}
+nav>a,.dd>a{position:relative}nav>a::after,.dd>a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+nav>a:hover::after,.dd>a:hover::after{transform:scaleX(1)}
+.card,.cat{will-change:transform}
+@media(prefers-reduced-motion:no-preference){
+.banner{animation:bgmove 14s ease-in-out infinite alternate}
+.flowbg path{animation:dash 2.6s linear infinite}.flowbg .b{animation-duration:3.4s}.flowbg .c{animation-duration:4.2s;animation-direction:reverse}
+.bub{animation:rise 9s linear infinite}
+.gt{animation:gmove 6s linear infinite}
+.mosaic img{animation:bob 4.5s ease-in-out infinite alternate}.mosaic img:nth-child(2){animation-delay:-1.2s}.mosaic img:nth-child(3){animation-delay:-2.4s}.mosaic img:nth-child(4){animation-delay:-3.4s}
+.marq .track{animation:slide 55s linear infinite}.marq:hover .track{animation-play-state:paused}
+.ig figure{animation:up .45s backwards;animation-delay:calc(min(var(--i,0),16)*40ms)}
+.btn{transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(211,47,47,.35)}
+.appimgs img{transition:transform .5s}.appimgs img:hover{transform:scale(1.03)}
+.rv.zl{transform:scale(.92)}.rv.zl.in{transform:none}
+}
+@keyframes dash{to{stroke-dashoffset:-84}}
+@keyframes bgmove{to{background-position:100% 100%}}
+@keyframes gmove{to{background-position:-250% 0}}
+@keyframes bob{from{transform:translateY(-6px)}to{transform:translateY(8px)}}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.9}100%{transform:translateY(-560px) scale(1.1);opacity:0}}
+@keyframes slide{to{transform:translateX(-50%)}}
+.float{position:fixed;left:0;top:42%;z-index:9;display:flex;flex-direction:column;gap:8px}
+.float a{width:48px;height:48px;display:grid;place-items:center;border-radius:0 10px 10px 0;color:#fff;text-decoration:none;font-size:22px;box-shadow:0 2px 8px rgba(0,0,0,.3);transition:width .2s}
+.float a:hover{width:58px}
+.float .wa{background:#1e8e4e}.float .mail{background:#222}.float .call{background:var(--red)}
+.top{background:var(--card);border-bottom:1px solid var(--line);font-size:15px;color:var(--mute)}
+.top .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 20px;padding-top:8px;padding-bottom:8px}
+.top a{color:inherit;text-decoration:none;margin-left:18px}
+header .wrap{height:76px}
+.brand{display:flex;align-items:center;gap:10px}.brand img{height:56px;width:56px;border-radius:50%;object-fit:cover}
+nav{display:flex;align-items:center;height:100%}
+.dd{position:relative;height:100%;display:flex;align-items:center}
+.dd>div{display:none;position:absolute;top:100%;left:8px;min-width:230px;background:var(--card);border:1px solid var(--line);border-radius:0 0 8px 8px;box-shadow:0 10px 24px rgba(0,0,0,.18);z-index:20}
+.dd:hover>div,.dd:focus-within>div{display:block}
+.dd>div a{display:block;margin:0;padding:12px 16px;border-bottom:1px dashed var(--line);color:var(--ink)}
+.dd>div a:hover{color:var(--red)}
+.banner{position:relative;overflow:hidden;background:linear-gradient(120deg,#fff 0%,#e9f3fc 50%,#fff 100%);background-size:220% 220%;padding:46px 0 56px}
+.banner .wrap{position:relative;z-index:1}
+.banner .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center}
+.banner h1{font-size:clamp(36px,6vw,62px);max-width:16ch}
+.banner p{color:var(--mute);font-size:19px;max-width:46ch;margin:16px 0 22px}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:6px;border:0;cursor:pointer;font:600 17px "Source Sans 3"}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mosaic img{width:100%;height:150px;object-fit:contain;background:#fff;border-radius:12px;border:1px solid var(--line);box-shadow:0 8px 22px rgba(31,111,181,.15)}
+.crumb{background:var(--card);border-bottom:1px solid var(--line);text-align:center;padding:14px;font:700 17px/1 "Barlow Condensed";letter-spacing:1.5px}
+.crumb b{color:var(--red)}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));border:1px solid var(--line);background:var(--card)}
+.cat{background:none;border:0;border-right:1px solid var(--line);padding:18px 12px 20px;cursor:pointer;color:inherit;text-align:center}
+.cat img{width:100%;height:160px;object-fit:contain;background:#fff;border-radius:6px}
+.cat h3{color:var(--red);font-size:28px;margin-top:12px}
+.cat:hover h3{text-decoration:underline}
+footer{background:var(--tint);color:var(--ink);padding:40px 0 18px;border-top:1px solid var(--line)}
+footer a{color:var(--blue)}
+.fgrid{display:grid;grid-template-columns:1.2fr .8fr 1.1fr;gap:34px}
+footer h3{font-size:32px;color:var(--ink);margin-bottom:12px}
+footer ul{list-style:none;padding:0;margin:0}footer li{padding:5px 0}footer li a{text-decoration:none;color:var(--ink);cursor:pointer}footer li a:hover{color:var(--red)}
+footer iframe{height:190px;margin-top:10px}
+footer input,footer textarea{width:100%;margin-bottom:10px;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:#10233a;font:inherit}
+footer .btn{width:100%}
+.copy{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.banner h1,.banner p,.mosaic{animation:up .8s both}.banner p{animation-delay:.15s}.mosaic{animation-delay:.3s}.cat{transition:background .2s}.cat:hover{background:var(--bg)}}
+@media(max-width:760px){.appimgs{grid-template-columns:1fr}.banner .wrap,.fgrid{grid-template-columns:1fr}.top a{margin:0 14px 0 0}}
+.float .wa{animation:none}
 @media(max-width:760px){.two{grid-template-columns:1fr}nav a:not(.keep){display:none}.p2,.p3,.p4,.p5{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="#top">Sowmya Agencies</a>
-<nav><a href="#products">Products</a><a href="#applications">Applications</a><a href="#about">About</a><a class="keep" href="#contact">Contact</a></nav></div></header>
+<div class="top"><div class="wrap"><span>Suppliers of pipes, valves, fittings and welding machines</span><span><a href="tel:+919243213650">+91 9243213650</a><a href="mailto:sowmyaagencies.ak@gmail.com">sowmyaagencies.ak@gmail.com</a></span></div></div>
+<header><div class="wrap"><a class="brand" href="#top"><img src="images/logo.jpg" alt="" onerror="this.remove()">Sowmya Agencies</a>
+<nav><a href="#top">Home</a><a href="#about">About us</a>
+<div class="dd"><a href="#products">Products &#9662;</a><div><a href="#products" data-cat="Pipes">Pipes</a><a href="#products" data-cat="Fittings">Fittings</a><a href="#products" data-cat="Valves">Valves</a><a href="#products" data-cat="Engineering Items">Engineering Items</a><a href="#products" data-cat="Welding Process">Welding Process</a></div></div>
+<a href="#applications">Applications</a><a class="keep" href="#contact">Contact</a></nav></div></header>
 
 <main id="top">
-<div class="wrap hero">
-<h1>Pipes, fittings and valves for water, sewage and industry.</h1>
-<p>Over 33 years supplying builders, contractors and government water projects. Browse the full catalogue by material.</p>
-<div class="pipes">
-<button class="pipe p1" data-g="Polyethylene">HDPE / MDPE / DWC <span>20 to 630 mm</span></button>
-<button class="pipe p2" data-g="Polypropylene & PVDF">PPRC / PPH / PVDF <span>20 to 400 mm</span></button>
-<button class="pipe p3" data-g="PVC systems">UGD / UPVC / SWR <span>63 to 400 mm</span></button>
-<button class="pipe p4" data-g="PVC systems">OPVC pressure pipe <span>110 to 630 mm</span></button>
-<button class="pipe p5" data-g="Valves, DI & metering">Valves, DI fittings, meters <span>15 to 600 mm</span></button>
-</div></div>
+<div class="banner"><svg class="flowbg" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="M0 90C220 20 420 190 640 100S1000 30 1200 110"/><path class="b" d="M0 250C240 190 400 330 660 250S980 180 1200 270"/><path class="c" d="M0 420C200 360 460 470 700 410S1020 350 1200 430"/></svg>
+<span class="bub" style="left:6%;width:18px;height:18px;animation-delay:0s"></span><span class="bub" style="left:22%;width:30px;height:30px;animation-delay:-3s"></span><span class="bub" style="left:48%;width:14px;height:14px;animation-delay:-6s"></span><span class="bub" style="left:71%;width:26px;height:26px;animation-delay:-2s"></span><span class="bub" style="left:90%;width:16px;height:16px;animation-delay:-5s"></span>
+<div class="wrap"><div><h1>Pipes, valves and fittings for <span class="gt">water, sewage and industry.</span></h1><p>Over 33 years supplying builders, contractors and government water projects.</p><a class="btn" href="#products">Browse products</a></div>
+<div class="mosaic"><img src="images/welding.jpg" alt=""><img src="images/butterfly.jpg" alt=""><img src="images/pprc.jpg" alt=""><img src="images/di.jpg" alt=""></div></div></div>
+<div class="crumb">HOME &nbsp;&rsaquo;&nbsp; <b>OUR PRODUCTS</b></div>
+<section style="padding:30px 0 10px"><div class="wrap"><div class="cats">
+<button class="cat" data-cat="Pipes"><img src="images/cat-pipes.jpg" alt=""><h3>Pipes</h3></button>
+<button class="cat" data-cat="Fittings"><img src="images/cat-fittings.jpg" alt=""><h3>Fittings</h3></button>
+<button class="cat" data-cat="Valves"><img src="images/cat-valves.jpg" alt=""><h3>Valves</h3></button>
+<button class="cat" data-cat="Engineering Items"><img src="images/cat-engineering.jpg" alt=""><h3>Engineering Items</h3></button>
+<button class="cat" data-cat="Welding Process"><img src="images/cat-welding.jpg" alt=""><h3>Welding Process</h3></button>
+</div></div></section>
+<div class="marq" aria-label="Product photos"><div class="track" id="track"></div></div>
 
 <section id="products"><div class="wrap">
 <h2>Product catalogue</h2>
@@ -119,6 +200,7 @@ dialog[open]{animation:pop .25s ease-out}dialog[open]::backdrop{animation:fade .
 <section id="applications"><div class="wrap">
 <h2>Where it is used</h2>
 <p class="sub">Commercial and residential buildings, and large public works.</p>
+<div class="appimgs"><img src="images/extra/app-a.jpg" alt="Water treatment plant" loading="lazy"><img src="images/extra/app-b.jpg" alt="Pipework in a building" loading="lazy"></div>
 <div class="two"><div class="box"><h3>Sectors</h3><ul class="u"><li>Water treatment plants</li><li>Drainage and plumbing</li><li>Agriculture and garden</li><li>Chemical and fertilizer</li><li>Oil and gas</li><li>Pharmaceutical</li></ul></div>
 <div class="box"><h3>Projects</h3><ul class="u"><li>Rural and urban water supply</li><li>Sewage treatment and underground drainage</li><li>Hospitals, government buildings, commercial hubs</li><li>Irrigation networks</li><li>Cable protection and gas distribution</li></ul></div></div>
 </div></section>
@@ -129,21 +211,17 @@ dialog[open]{animation:pop .25s ease-out}dialog[open]::backdrop{animation:fade .
 <div class="stats"><div><b data-n="33" data-s="+">33+</b>years in business</div><div><b data-n="25" data-s="+">25+</b>product lines</div><div><b data-n="630" data-s=" mm">630 mm</b>largest pipe diameter</div></div>
 </div></section>
 
-<section id="contact"><div class="wrap">
-<h2>Contact</h2>
-<p class="sub">Call or email for prices, stock and quotations.</p>
-<div class="two"><div class="box"><h3>Sowmya Agencies</h3>
-<p id="addr"></p><table id="people"></table><p>Email: <a id="mail"></a></p></div>
-<iframe id="map" title="Map" loading="lazy"></iframe></div>
-</div></section>
 </main>
-<footer><div class="wrap">&copy; <span id="yr"></span> Sowmya Agencies. Sizes and specifications are indicative; confirm before ordering.</div></footer>
+<footer id="contact"><div class="wrap"><div class="fgrid">
+<div><h3>Contact us</h3><p id="addr"></p><table id="people"></table><p>Email: <a id="mail"></a></p><iframe id="map" title="Map" loading="lazy"></iframe></div>
+<div><h3>Products</h3><ul id="flinks"></ul></div>
+<form id="qf"><h3>Get Quote</h3><input name="name" placeholder="Name" required><input name="email" type="email" placeholder="E-mail address"><input name="city" placeholder="City"><input name="phone" type="tel" placeholder="Phone" required><textarea name="req" rows="3" placeholder="Requirement"></textarea><button class="btn" type="submit">Send on WhatsApp</button></form>
+</div><div class="copy">&copy; <span id="yr"></span> Sowmya Agencies. Sizes and specifications are indicative; confirm before ordering.</div></div></footer>
 
-<div class="float">
-<a class="wa" href="https://wa.me/919243213650?text=Hello%20Sowmya%20Agencies%2C%20I%20would%20like%20a%20quotation." target="_blank" rel="noopener">WhatsApp Nikhil</a>
-<a class="call" href="tel:+919243213650">Call Nikhil</a>
-</div>
+<div class="float"><a class="wa" aria-label="WhatsApp" href="https://wa.me/919243213650?text=Hello%20Sowmya%20Agencies%2C%20I%20would%20like%20a%20quotation." target="_blank" rel="noopener">&#128172;</a><a class="mail" aria-label="Email" href="mailto:sowmyaagencies.ak@gmail.com">&#9993;</a><a class="call" aria-label="Call" href="tel:+919243213650">&#9742;</a></div>
 
+<div class="prog" id="prog"></div>
+<dialog id="lb"><img alt=""></dialog>
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt"></h2><button id="cl">Close</button></div><div class="db" id="dbody"></div></dialog>
 
 <script>
@@ -182,8 +260,15 @@ Brass MTA|20 to 32 mm
 Brass FTA|20 to 32 mm
 Brass MTA elbow|20 to 32 mm
 Brass FTA elbow|20 to 32 mm`},
-{id:"dwc",g:"Polyethylene",n:"DWC pipe & fittings",r:"Fittings 100 to 500 mm",d:"Double wall corrugated HDPE pipe, 75 mm to 1.0 m diameter. Smooth inside, corrugated outside, light and maintenance free.",u:["Sewerage and storm water drainage","Sewage treatment plants","Earthquake-prone areas","Buildings, hospitals, workshops, colonies"]},
-{id:"dwc-duct",g:"Polyethylene",n:"DWC cable duct pipes (CableGuard)",r:"40 to 120 mm",d:"Strong, flexible duct pipes and fittings that protect underground cables under heavy loads."},
+{id:"dwc",g:"Polyethylene",n:"DWC pipe & fittings",r:"Fittings 100 to 500 mm",d:"Double wall corrugated HDPE pipe, 75 mm to 1.0 m diameter. Smooth inside, corrugated outside, light and maintenance free.",u:["Sewerage and storm water drainage","Sewage treatment plants","Earthquake-prone areas","Buildings, hospitals, workshops, colonies"],i:`Y branch|100 to 500 mm
+Tee|100 to 500 mm
+Elbow 90°|100 to 500 mm
+Coupler|100 to 500 mm`},
+{id:"dwc-duct",g:"Polyethylene",n:"DWC cable duct pipes (CableGuard)",r:"40 to 120 mm",d:"Strong, flexible duct pipes and fittings that protect underground cables under heavy loads.",i:`Elbow 90°|40 to 120 mm
+Elbow 45°|40 to 120 mm
+Tee|40 to 120 mm
+Cross|40 to 120 mm
+End plug|40 to 120 mm`},
 {id:"ugd",g:"PVC systems",n:"UPVC underground drainage (UGD)",r:"63 to 400 mm",d:"Pipes and fittings that carry sewage, wastewater and rainwater to municipal sewers. Stiffness classes SN2 (above ground), SN4 and SN8 (below ground)."},
 {id:"opvc",g:"PVC systems",n:"OPVC pipe & fittings",r:"Pipe 110 to 630 mm",d:"Oriented PVC pressure pipe for high-pressure water conveyance. Can cut project cost by 20 to 30%, with about 100 years of shelf life.",i:`Elbow 22.5°|110 to 400 mm
 Elbow 11.25°|110 to 400 mm
@@ -281,7 +366,8 @@ Single plate check valve|25 to 300 mm
 Dual plate check valve|50 to 300 mm
 Air valve|50 to 300 mm
 Foot valves|50 to 300 mm
-Strainer Y type|50 to 200 mm`},
+Strainer Y type|50 to 200 mm
+DI fittings (all types)|All sizes available`},
 {id:"meter",g:"Valves, DI & metering",n:"Water meters (AMR / regular)",r:"15 to 500 mm",d:"Regular and smart meters with automatic meter reading. Readings are stored in the meter and collected by a data concentrator over M-Bus."},
 {id:"fhtc",g:"Valves, DI & metering",n:"FHTC materials & service connections",r:"15 to 630 mm",d:"Fittings for household tap connections.",i:`Water meter (AMR / regular)|15 to 50 mm
 PP service saddle|32 to 315 mm
@@ -292,7 +378,8 @@ S.S flow control valve / bibcock|15 to 25 mm
 Brass ball valve|15 to 100 mm
 Bib cock (brass / CP)|15 to 25 mm
 Tapper cock (brass / CP)|15 to 25 mm
-Meter protection box|Square / round
+Meter box, square|
+Meter box, round|
 MS ring (8 to 30 mm thick)|32 to 630 mm`},
 {id:"ci-gi-ms",g:"Valves, DI & metering",n:"CI, GI, MS pipes & fittings",r:"15 to 630 mm",d:"Cast iron, galvanised iron and mild steel items.",i:`CI sluice valve|50 to 600 mm
 CI double action air valve|50 to 300 mm
@@ -304,9 +391,12 @@ MS pipes & fittings|15 to 300 mm
 MJ collar|80 to 600 mm
 CI peddle pipes|On request
 CI fittings|On request`},
-{id:"welding",g:"Welding & others",n:"Welding machines",r:"",d:"Butt fusion, electrofusion and socket fusion machines.",u:["Butt fusion: fasten, face, align, melt, join, hold under pressure","Electrofusion: barcode sets fusion time, control unit heats the coil","Socket fusion: heat pipe and socket together, join, cool"]},
+{id:"welding",g:"Welding & others",n:"Welding machines",r:"",d:"Butt fusion, electrofusion and socket fusion machines.",u:["Butt fusion: fasten, face, align, melt, join, hold under pressure","Electrofusion: barcode sets fusion time, control unit heats the coil","Socket fusion: heat pipe and socket together, join, cool"],i:`Butt fusion machine|
+Electrofusion machine|
+Socket fusion machine|`},
 {id:"engineering",g:"Welding & others",n:"Engineering items",r:"",d:"Moulded and fabricated plastic items.",i:`Scoop|
-Scrapper (big, small)|
+Scrapper (big)|
+Scrapper (small)|
 Drain trap|
 PP tray|16"x32"x1¼" and more
 Hose nipple|1" to 4"
@@ -319,18 +409,25 @@ Tank joint chakki|`}
 ];
 
 const $=s=>document.querySelector(s);let grp="All";
-const chips=["All",...Object.keys(G)];
+const CAT={};
+"hdpe-pipes mdpe dwc dwc-duct ugd opvc upvc pprc pph pvdf pp-pipes gas".split(" ").forEach(i=>CAT[i]="Pipes");
+"hdpe-ef hdpe-spigot hdpe-fab pp-comp pprc-ef pvdp di fhtc ci-gi-ms".split(" ").forEach(i=>CAT[i]="Fittings");
+"pp-valves gate-valve butterfly meter".split(" ").forEach(i=>CAT[i]="Valves");
+CAT.engineering="Engineering Items";CAT.welding="Welding Process";
+const chips=["All","Pipes","Fittings","Valves","Engineering Items","Welding Process"];
 $("#chips").innerHTML=chips.map(c=>`<button class="chip" aria-pressed="${c==="All"}" data-c="${c}">${c}</button>`).join("");
 const items=p=>(p.i||"").split("\n").filter(Boolean).map(l=>l.split("|"));
 function render(){
  const q=$("#q").value.trim().toLowerCase();
- const list=P.filter(p=>(grp==="All"||p.g===grp)&&(!q||(p.n+" "+p.d+" "+(p.i||"")).toLowerCase().includes(q)));
+ const list=P.filter(p=>(grp==="All"||CAT[p.id]===grp)&&(!q||(p.n+" "+p.d+" "+(p.i||"")).toLowerCase().includes(q)));
  $("#grid").innerHTML=list.length?list.map((p,k)=>`<button class="card" style="--i:${k}" data-id="${p.id}"><div class="bar" style="background:${G[p.g]}"></div><img src="images/${p.id}.jpg" alt="" loading="lazy" onerror="this.remove()"><div class="b"><h3>${p.n}</h3>${p.r?`<div class="r">${p.r}</div>`:""}<p>${p.d}</p><div class="n">${items(p).length?items(p).length+" items":p.g}</div></div></button>`).join(""):`<div class="empty">No products match. Try a shorter word.</div>`;
  document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===grp));
 }
+const XT={"hdpe-pipes":["hdpe-pipes-a","hdpe-pipes-b"],"mdpe":["mdpe-a"],"dwc":["dwc-a"],"ugd":["ugd-a"],"opvc":["opvc-a","opvc-b"],"pph":["pph-a"],"gas":["gas-a","gas-b"],"gate-valve":["gate-a","gate-b","gate-c"],"di":["di-a"],"welding":["weld-a"]};
 function open(id){
- const p=P.find(x=>x.id===id);$("#dt").textContent=p.n;
- $("#dbody").innerHTML=`<img src="images/${p.id}.jpg" alt="" onerror="this.remove()"><p>${p.d}</p>${p.r?`<p><b>Size range:</b> ${p.r}</p>`:""}${p.u?`<ul class="u">${p.u.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}${items(p).length?`<table>${items(p).map(r=>`<tr><td>${r[0]}</td><td>${r[1]||""}</td></tr>`).join("")}</table>`:""}<p style="margin-top:16px"><a href="#contact" onclick="dlg.close()">Ask for a quotation</a></p>`;
+ const p=P.find(x=>x.id===id),it=items(p);$("#dt").textContent=p.n;
+ const gal=[`images/${p.id}.jpg`,...(XT[id]||[]).map(f=>`images/extra/${f}.jpg`)];
+ $("#dbody").innerHTML=`<div class="gal">${gal.map(s=>`<img src="${s}" alt="" onerror="this.remove()">`).join("")}</div><p>${p.d}</p>${p.r?`<p><b>Size range:</b> ${p.r}</p>`:""}${p.u?`<ul class="u">${p.u.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}${it.length?`<div class="ig">${it.map((r,k)=>`<figure style="--i:${k}"><img src="images/items/${p.id}-${k+1}.jpg" alt="" loading="lazy" onerror="this.remove()">${r[0]}<b>${r[1]||""}</b></figure>`).join("")}</div>`:""}<p style="margin-top:16px"><a href="#contact" onclick="dlg.close()">Ask for a quotation</a></p>`;
  dlg.showModal();
 }
 const dlg=$("#dlg");
@@ -339,19 +436,30 @@ $("#cl").onclick=()=>dlg.close();
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 $("#chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){grp=b.dataset.c;render()}});
 $("#q").addEventListener("input",render);
-document.querySelectorAll(".pipe").forEach(b=>b.onclick=()=>{grp=b.dataset.g;render();$("#products").scrollIntoView()});
 $("#addr").textContent=CONTACT.address;
 $("#people").innerHTML=CONTACT.people.map(p=>`<tr><td style="text-align:left;font-weight:400;color:inherit">${p[0]}</td><td><a href="tel:+91${p[1]}">+91 ${p[1]}</a></td></tr>`).join("");
 $("#mail").textContent=CONTACT.email;$("#mail").href="mailto:"+CONTACT.email;
 $("#map").src="https://www.google.com/maps?q="+encodeURIComponent(CONTACT.mapQuery)+"&output=embed";
 $("#yr").textContent=new Date().getFullYear();
+$("#flinks").innerHTML=chips.slice(1).map(c=>`<li><a data-cat="${c}">${c}</a></li>`).join("");
+document.addEventListener("click",e=>{const a=e.target.closest("[data-cat]");if(!a)return;e.preventDefault();grp=a.dataset.cat;render();$("#products").scrollIntoView({behavior:"smooth"})});
+$("#qf").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target);
+ const t=`Hello Sowmya Agencies,\nName: ${f.get("name")}\nEmail: ${f.get("email")}\nCity: ${f.get("city")}\nPhone: ${f.get("phone")}\nRequirement: ${f.get("req")}`;
+ window.open("https://wa.me/919243213650?text="+encodeURIComponent(t),"_blank")});
+const mq=["hdpe-pipes","dwc","ugd","pprc","pph","pvdf","opvc","upvc","mdpe","gate-valve","butterfly","meter","di","fhtc","pp-comp","welding","engineering","ci-gi-ms"].map(i=>`<img src="images/${i}.jpg" alt="" loading="lazy">`).join("");
+$("#track").innerHTML=mq+mq;
+const lb=$("#lb");document.addEventListener("click",e=>{const i=e.target.closest("#dbody img");if(i){lb.querySelector("img").src=i.src;lb.showModal()}});lb.addEventListener("click",()=>lb.close());
+addEventListener("scroll",()=>{const h=document.documentElement;$("#prog").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"},{passive:true});
+if(matchMedia("(prefers-reduced-motion:no-preference) and (hover:hover)").matches){
+ document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".card");document.querySelectorAll(".card.tl").forEach(x=>{if(x!==c){x.classList.remove("tl");x.style.transform=""}});if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.classList.add("tl");c.style.transform=`perspective(700px) rotateY(${x*9}deg) rotateX(${-y*9}deg) translateY(-5px)`});
+}
 render();
 if(matchMedia("(prefers-reduced-motion:no-preference)").matches){
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add("in");io.unobserve(t);
   if(t.matches(".stats>div")){const b=t.querySelector("b"),n=+b.dataset.n,t0=performance.now();
    (function f(now){const p=Math.min((now-t0)/1200,1);b.textContent=Math.round(n*(1-Math.pow(1-p,3)))+b.dataset.s;if(p<1)requestAnimationFrame(f)})(t0)}
  }),{threshold:.2});
- document.querySelectorAll("section h2,section .sub,.tools,.two>*,.stats>div").forEach(el=>{el.classList.add("rv");io.observe(el)});
+ document.querySelectorAll("section h2,section .sub,.tools,.two>*,.stats>div,.appimgs img,.cat").forEach(el=>{el.classList.add("rv");io.observe(el)});
 }
 </script>
 </body>
